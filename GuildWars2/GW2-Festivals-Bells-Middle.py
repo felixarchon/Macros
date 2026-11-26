@@ -1,29 +1,7 @@
 #Macropad, Hotkeys - Guild Wars 2 - Bells - Middle
 from GEN_Methods_Library_v2 import GEN
 
-#PRESS_DELAY = 0.1
-
-#ONE = Keycode.ONE
-#TWO = Keycode.TWO
-#THREE = Keycode.THREE
-#FOUR = Keycode.FOUR
-#FIVE = Keycode.FIVE
-#SIX = Keycode.SIX
-#SEVEN = Keycode.SEVEN
-#EIGHT = Keycode.EIGHT
-#NINE = Keycode.NINE
-#ZERO = Keycode.ZERO
-
-
 none = (0x000000, '', [])
-
-#def keytimes(keytimes=[]):
-#        keylist=[]
-#
-#        for key, delay in keytimes:
-#            keylist += [key, PRESS_DELAY, -key, delay]
-#
-#        return keylist
 
 app = {
     'name' : 'GW2 - Bells Middle',

@@ -1,24 +1,7 @@
 #Macropad, Hotkeys - Guild Wars 2 - Macro Template
 from GEN_Methods_Library_v2 import GEN
 
-#START_INPUT_DELAY = 0.5
-#PRESS_DELAY = 0.1
-
-#ONE = Keycode.ONE
-#TWO = Keycode.TWO
-#THREE = Keycode.THREE
-#FOUR = Keycode.FOUR
-#FIVE = Keycode.FIVE
-
 none = (0x000000, '', [])
-
-#def combos(delay, keys=[]):    
-#    keylist = []
-#
-#    for key in keys:
-#        keylist += [key, PRESS_DELAY, -key, delay]
-#
-#    return keylist
 
 app = {
     'name' : 'GW2 - Heal Renown',

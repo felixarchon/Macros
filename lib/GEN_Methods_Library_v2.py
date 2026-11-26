@@ -129,6 +129,20 @@ class GEN:
 
         #return keylist
 
+    @staticmethod
+    def move(repeats, keys=[]):    
+        repeat = int(repeats)
+
+        for i in range(repeat):
+            for key in keys:
+                yield GEN.JIGGLER_DELAY
+                yield key
+                yield GEN.PRESS_DELAY
+                yield -key
+                yield GEN.PRESS_DELAY
+
+
+    
     #from hd2
     @staticmethod
     def stratagem(*argv):

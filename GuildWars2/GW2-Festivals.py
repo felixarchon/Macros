@@ -22,10 +22,8 @@ app = {
         none,
         
         # 2nd row ----------
-        #(0x200000, '250x',  lambda: GEN.double_click(count=250, delay=0.1)),
-        #(0x200000, '100x',  lambda: GEN.double_click(count=100, delay=0.1)),
-        none,
-        none,    
+        (0x200000, '250x',  lambda: GEN.double_click(count=250, delay=0.1)),
+        (0x200000, '100x',  lambda: GEN.double_click(count=100, delay=0.1)),
         (0x200000, '50x',  lambda: GEN.double_click(count=50, delay=0.1)),
         
         # 3rd row ----------

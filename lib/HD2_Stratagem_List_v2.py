@@ -19,8 +19,8 @@ from adafruit_hid.mouse import Mouse
 class HD2:
     # Timings
     START_INPUT_DELAY = 0.5
-    KEY_DELAY = 0.1 
-    LONG_DELAY = 0.5    
+    LONG_DELAY = 0.5
+    KEY_DELAY = 0.05 
     SHORT_DELAY = 0.1  
 
     # Stratagem Keys
@@ -205,12 +205,15 @@ class Backpacks(HD2):
 
 class Vehicles(HD2):
     PatriotExosuit = (HD2.Vehicle, 'P-Exo', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.UP, HD2.LEFT, HD2.DOWN, HD2.DOWN))
-    FastReconVehicle = (HD2.Vehicle, 'Recon', lambda: HD2.stratagem(HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.UP))
+    FRVGunnerVehicle = (HD2.Vehicle, 'FRV-G', lambda: HD2.stratagem(HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.UP))
+    FastReconVehicle = FRVGunnerVehicle
     EmancipatorExosuit = (HD2.Vehicle, 'E-Exo', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.UP, HD2.LEFT, HD2.DOWN, HD2.UP))
     Bastion = (HD2.Vehicle, 'B-Tank', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.UP, HD2.DOWN, HD2.UP))
     LumbererExosuit = (HD2.Vehicle, 'L-Exo', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.UP, HD2.RIGHT, HD2.LEFT, HD2.UP))
     BreakthroughExosuit = (HD2.Vehicle, 'B-Exo', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.UP))
     Maelstrom = (HD2.Vehicle, 'M-Tank', lambda: HD2.stratagem(HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.UP, HD2.LEFT, HD2.RIGHT))
+    FRVSupplyVehicle = (HD2.Vehicle, 'FRV-S', lambda: HD2.stratagem(HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.UP))
+    FRVIncineratorVehicle = (HD2.Vehicle, 'FRV-I', lambda: HD2.stratagem(HD2.RIGHT, HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.UP))
 
 class Sentries(HD2):
     # Bridge
@@ -257,30 +260,34 @@ class Orbitals(HD2):
     Smoke = (HD2.Orbital , 'O-Smk', lambda: HD2.stratagem(HD2.RIGHT, HD2.RIGHT, HD2.DOWN, HD2.UP))
 
 class Missions(HD2):
+    #Ship
     Resupply = (HD2.Mission, 'Resup', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.UP, HD2.RIGHT))
     SOS = (HD2.Mission, 'SOS', lambda: HD2.stratagem(HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.UP))
     Reinforce = (HD2.Mission, 'Reinf', lambda: HD2.stratagem(HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.LEFT, HD2.UP))
-    Hellbomb = (HD2.Mission, 'Hell', lambda: HD2.stratagem(HD2.DOWN, HD2.UP, HD2.LEFT, HD2.DOWN, HD2.UP, HD2.RIGHT, HD2.DOWN, HD2.UP))
-    SSSD = (HD2.Mission, 'SSSD', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.DOWN, HD2.UP, HD2.UP))
-    SeismicProbe = (HD2.Mission, 'S-Prb', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
-    UploadData = (HD2.Mission, 'Up-D', lambda: HD2.stratagem(HD2.LEFT, HD2.RIGHT, HD2.UP, HD2.UP, HD2.UP))
+    CallSD = (HD2.Mission, 'SD', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.RIGHT, HD2.LEFT, HD2.RIGHT))
     EagleReArm = (HD2.Mission, 'ERA', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.LEFT, HD2.UP, HD2.RIGHT))
-    IlluminationFlare = (HD2.Mission, 'I-Flr', lambda: HD2.stratagem(HD2.RIGHT, HD2.RIGHT, HD2.LEFT, HD2.LEFT))
+
+    #Objective
+    SeismicProbe = (HD2.Mission, 'S-Prb', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
     SEAFArtillery = (HD2.Mission, 'SEAF', lambda: HD2.stratagem(HD2.RIGHT, HD2.UP, HD2.UP, HD2.DOWN))
+    Hellbomb = (HD2.Mission, 'Hell', lambda: HD2.stratagem(HD2.DOWN, HD2.UP, HD2.LEFT, HD2.DOWN, HD2.UP, HD2.RIGHT, HD2.DOWN, HD2.UP))
     SuperEarthFlag = (HD2.Mission, 'Flag', lambda: HD2.stratagem(HD2.DOWN, HD2.UP, HD2.DOWN, HD2.UP))
-
-    E711Drill = (HD2.Mission, 'D-711', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.DOWN, HD2.DOWN))
-    ProspectingDrill = (HD2.Mission, 'D-Prs', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
-    AquiferDrill = (HD2.Mission, 'D-Aqu', lambda: HD2.stratagem(HD2.LEFT, HD2.LEFT, HD2.LEFT, HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
-    HiveDrill = (HD2.Mission, 'D-Hve', lambda: HD2.stratagem(HD2.LEFT, HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
-
+    UploadData = (HD2.Mission, 'Up-D', lambda: HD2.stratagem(HD2.LEFT, HD2.RIGHT, HD2.UP, HD2.UP, HD2.UP))
+    TectonicDrill = (HD2.Mission, 'D-Tect', lambda: HD2.stratagem(HD2.UP, HD2.DOWN, HD2.UP, HD2.DOWN, HD2.UP, HD2.DOWN))
+    TacticalCamera = (HD2.Mission, 'Cam', lambda: HD2.stratagem(HD2.RIGHT, HD2.DOWN, HD2.DOWN, HD2.UP, HD2.LEFT, HD2.LEFT, HD2.UP))
+    SSSD = (HD2.Mission, 'SSSD', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.DOWN, HD2.UP, HD2.UP))
+    SSSD2 = (HD2.Mission, 'SSSD2', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.DOWN, HD2.DOWN, HD2.DOWN, HD2.UP, HD2.UP))
     Cargo = (HD2.Mission, 'Cargo', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.DOWN, HD2.DOWN, HD2.RIGHT, HD2.DOWN))
+    ReinforcePods = (HD2.Mission, 'RPods', lambda: HD2.stratagem(HD2.LEFT, HD2.RIGHT, HD2.UP, HD2.UP, HD2.UP))
+    ProspectingDrill = (HD2.Mission, 'D-Prs', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
     PortableComms = (HD2.Mission, 'Comms', lambda: HD2.stratagem(HD2.UP, HD2.UP, HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.DOWN))
-    
-    
-    # Experimental
+    HiveDrill = (HD2.Mission, 'D-Hve', lambda: HD2.stratagem(HD2.LEFT, HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
     DarkFluidVessel = (HD2.Backpack, "Fluid", lambda: HD2.stratagem(HD2.UP, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.UP, HD2.UP))
+    AquiferDrill = (HD2.Mission, 'D-Aqu', lambda: HD2.stratagem(HD2.LEFT, HD2.LEFT, HD2.LEFT, HD2.UP, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
+    E711Drill = (HD2.Mission, 'D-711', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.DOWN, HD2.DOWN))
 
+    IlluminationFlare = (HD2.Mission, 'I-Flr', lambda: HD2.stratagem(HD2.RIGHT, HD2.RIGHT, HD2.LEFT, HD2.LEFT))
+    
 
 class Eagles(HD2):
     Strafing = (HD2.Eagle, 'E-Strf', lambda: HD2.stratagem(HD2.UP, HD2.RIGHT, HD2.RIGHT))
@@ -290,6 +297,7 @@ class Eagles(HD2):
     Smoke = (HD2.Eagle, 'E-Smk', lambda: HD2.stratagem(HD2.UP, HD2.RIGHT, HD2.UP, HD2.DOWN))
     Rockets_110mm = (HD2.Eagle, 'E-110', lambda: HD2.stratagem(HD2.UP, HD2.RIGHT, HD2.UP, HD2.LEFT))
     Bomb_500kg = (HD2.Eagle, 'E-500', lambda: HD2.stratagem(HD2.UP, HD2.RIGHT, HD2.DOWN, HD2.DOWN, HD2.DOWN))
+    GasStrike = (HD2.Eagle, 'E-Gas', lambda: HD2.stratagem(HD2.UP, HD2.RIGHT, HD2.LEFT, HD2.RIGHT))
 
 class Functions(HD2):
     WW_UP = (HD2.Function, 'WW-U', lambda: HD2.keypress(HD2.WW_UP))

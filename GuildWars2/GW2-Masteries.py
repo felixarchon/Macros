@@ -1,6 +1,8 @@
 #Macropad, Hotkeys - Guild Wars 2 - Macro Template
 from GEN_Methods_Library_v2 import GEN
 
+none = (0x000000, '', [])
+
 app = {
     'name' : 'GW2 - Masteries',
     'macros' : [
@@ -13,19 +15,19 @@ app = {
         # 2nd row ----------
         (0x002000, 'Rift',      lambda: GEN.mastery(GEN.R)),
         (0x002000, 'Door',      lambda: GEN.mastery(GEN.D)),        
-        (0x000000, '',          []),
+        none,
 
         # 3rd row ----------
-        (0x000000, '',          []),
-        (0x000000, '',          []),
-        (0x000000, '',          []),
+        none,
+        none,
+        none,
 
         # 4th row ----------
-        (0x000000, '',          []),
-        (0x000000, '',          []),
-        (0x000000, '',          []), 
+        none,
+        none,
+        none, 
         
         # Encoder button ---
-        (0x000000, '',          []),
+        none,
     ]
 }

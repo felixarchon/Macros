@@ -16,14 +16,6 @@ from GEN_Methods_Library_v2 import GEN
 
 none = (0x000000, '', [])
 
-#def keytimes(keytimes=[]):
-#        keylist=[]
-#
-#        for key, delay in keytimes:
-#            keylist += [key, PRESS_DELAY, -key, delay]
-#
-#        return keylist
-
 app = {
     'name' : 'GW2 - Bells High',
     'macros' : [

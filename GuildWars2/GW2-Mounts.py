@@ -2,6 +2,8 @@
 
 from GEN_Methods_Library_v2 import GEN
 
+none = (0x000000, '', [])
+
 app = {
     'name' : 'GW2 - Mounts',
     'macros' : [
@@ -22,11 +24,11 @@ app = {
         (0x200000, 'WarClw',    lambda: GEN.mount(GEN.C)),
 
         # 4th row ----------
-        (0x000000, '',          []),
-        (0x000000, '',          []),
-        (0x000000, '',          []), 
+        none,
+        none,
+        none, 
         
         # Encoder button ---
-        (0x000000, '',          []),
+        none,
     ]
 }

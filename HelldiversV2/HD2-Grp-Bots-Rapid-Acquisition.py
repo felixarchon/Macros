@@ -9,12 +9,12 @@ app = {
         # 1st row ----------
         Orbitals.Smoke,
         Sentries.Shield,
-        Backpacks.ShieldGenerator,
+        Backpacks.Warp,
 
         # 2nd row ----------
         Sentries.Rocket,
         Sentries.AutoCannon,
-        SupportWeapons.ExpendableAntiTank,
+        Eagles.Smoke,
 
         # 3rd row ----------
         Orbitals.RailCannon,

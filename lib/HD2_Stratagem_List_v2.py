@@ -179,8 +179,10 @@ class SupportWeapons(HD2):
     Cremator = (HD2.Support, 'Fm-BF', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.RIGHT, HD2.DOWN, HD2.UP, HD2.UP))
     BulletStorm = (HD2.Support, 'E-BS', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.DOWN, HD2.RIGHT, HD2.UP, HD2.LEFT))
     Meltagun = (HD2.Support, 'Melta', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.UP, HD2.LEFT, HD2.LEFT, HD2.DOWN))
-    Apex = (HD2.Backpack, 'Apex', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.UP, HD2.DOWN, HD2.LEFT))
-    Nova = (HD2.Backpack, 'Nova', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
+    Apex = (HD2.Support, 'Apex', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.UP, HD2.DOWN, HD2.LEFT))
+    Nova = (HD2.Support, 'Nova', lambda: HD2.stratagem(HD2.DOWN, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.DOWN))
+    StoneBurner = (HD2.Support, 'Stone', lambda: HD2.stratagem(HD2.DOWN, HD2.RIGHT, HD2.UP, HD2.DOWN, HD2.DOWN))
+    ShieldPiercer = (HD2.Support, 'Shld-P', lambda: HD2.stratagem(HD2.DOWN, HD2.UP, HD2.LEFT, HD2.RIGHT, HD2.DOWN, HD2.UP))
 
 class GuardDogs(HD2):
     Rover = (HD2.Guard, 'Grd-L', lambda: HD2.stratagem(HD2.DOWN,HD2.UP,HD2.LEFT,HD2.UP,HD2.RIGHT,HD2.RIGHT))
@@ -287,6 +289,7 @@ class Missions(HD2):
     E711Drill = (HD2.Mission, 'D-711', lambda: HD2.stratagem(HD2.DOWN, HD2.DOWN, HD2.LEFT, HD2.LEFT, HD2.DOWN, HD2.DOWN))
 
     IlluminationFlare = (HD2.Mission, 'I-Flr', lambda: HD2.stratagem(HD2.RIGHT, HD2.RIGHT, HD2.LEFT, HD2.LEFT))
+    SurplusEAT = (HD2.Mission, 'S-EAT', lambda: HD2.stratagem(HD2.RIGHT, HD2.RIGHT, HD2.LEFT, HD2.LEFT))
     
 
 class Eagles(HD2):

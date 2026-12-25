@@ -96,6 +96,7 @@ app = {
 ```
 
 ## Updates Notes
+- 12/24/2026: Added Dune, tweaked a few loadouts. Added a few Initial Lower Bells sequences.
 - 10/26/2026: Sped up Guild Wars emotes and Readme updates
 - 10/25/2026: HD2: Added Scope of Authority stratagems
 - 9/30/2026: HD2: Comm Wheel macros
